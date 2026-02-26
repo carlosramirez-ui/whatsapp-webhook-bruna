@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 # Variáveis de ambiente
 WEBHOOK_VERIFY_TOKEN = os.getenv("WEBHOOK_VERIFY_TOKEN", "Carlosgleice1")
-MANUS_WEBHOOK_URL = os.getenv("MANUS_WEBHOOK_URL", "https://casalramirez.manus.space/api/whatsapp/webhook")
+MANUS_WEBHOOK_URL = os.getenv("MANUS_WEBHOOK_URL", "https://casalramirez.manus.space/webhook/whatsapp")
 WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN", "")
 
 @app.route("/webhook/whatsapp", methods=["GET"])
@@ -35,8 +35,7 @@ def handle_webhook():
         
         # Encaminha para o Manus
         headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {WHATSAPP_ACCESS_TOKEN}"
+            "Content-Type": "application/json"
         }
         
         response = requests.post(
