@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 # Variáveis de ambiente
 WEBHOOK_VERIFY_TOKEN = os.getenv("WEBHOOK_VERIFY_TOKEN", "Carlosgleice1")
-MANUS_WEBHOOK_URL = os.getenv("MANUS_WEBHOOK_URL", "https://casalramirez.manus.space/webhook/whatsapp")
+MANUS_WEBHOOK_URL = os.getenv("MANUS_WEBHOOK_URL", "https://casalramirez.manus.space/api/trpc/whatsapp.webhook")
 WHATSAPP_ACCESS_TOKEN = os.getenv("WHATSAPP_ACCESS_TOKEN", "")
 
 @app.route("/webhook/whatsapp", methods=["GET"])
@@ -33,14 +33,21 @@ def handle_webhook():
         data = request.get_json()
         logger.info(f"📨 Mensagem recebida: {data}")
         
-        # Encaminha para o Manus
+        # Encaminha para o Manus via tRPC
         headers = {
             "Content-Type": "application/json"
         }
         
+        # Preparar payload para tRPC
+        trpc_payload = {
+            "0": {
+                "json": data
+            }
+        }
+        
         response = requests.post(
             MANUS_WEBHOOK_URL,
-            json=data,
+            json=trpc_payload,
             headers=headers,
             timeout=10
         )
@@ -62,3 +69,4 @@ def health():
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=False)
+
